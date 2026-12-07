@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7f0">
+    <meta name="description" content="Zábavné losování studentů k ústnímu zkoušení ve stylu koňských dostihů.">
+    <title>Třídní derby — losování studentů</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Třídní derby — úvodní stránka">
+          <span class="brand-mark" aria-hidden="true">🏇</span>
+          <span class="brand-copy">
+            <strong>Třídní derby</strong>
+            <span>Losování studentů</span>
+          </span>
+        </a>
+        <div class="topbar-actions">
+          <span class="live-pill"><span class="live-dot"></span> PŘIPRAVENO NA START</span>
+          <button class="icon-button" id="sound-toggle" type="button" aria-pressed="false" aria-label="Vypnout zvuk" title="Vypnout zvuk">
+            <span id="sound-icon" aria-hidden="true">🔊</span>
+          </button>
+          <button class="icon-button" id="theme-toggle" type="button" aria-label="Přepnout na tmavý režim" title="Přepnout režim">
+            <span id="theme-icon" aria-hidden="true">🌙</span>
+          </button>
+          <button class="icon-button" id="fullscreen-toggle" type="button" aria-label="Zapnout celou obrazovku" title="Celá obrazovka">
+            <span aria-hidden="true">⛶</span>
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section class="intro">
+          <div>
+            <p class="eyebrow"><span aria-hidden="true">✦</span> ZÁVOD O ZNALOSTI</p>
+            <h1>Kdo dnes vyrazí <span>k tabuli?</span></h1>
+            <p class="intro-copy">Roztočte třídní derby a nechte náhodu rozhodnout, kdo bude další na řadě.</p>
+          </div>
+          <div class="race-count-card" aria-live="polite">
+            <span class="count-icon" aria-hidden="true">🏁</span>
+            <span><strong id="active-count">0</strong><small>závodníků na startu</small></span>
+          </div>
+        </section>
+
+        <section class="race-card" aria-labelledby="race-heading">
+          <div class="race-card-header">
+            <div class="race-title">
+              <span class="section-icon" aria-hidden="true">🏆</span>
+              <div>
+                <h2 id="race-heading">Dnešní závod</h2>
+                <p id="race-subtitle">Všichni závodníci čekají na startovní signál.</p>
+              </div>
+            </div>
+            <span class="race-number" id="race-number">ZÁVOD 01</span>
+          </div>
+
+          <div class="race-track" id="race-track" aria-label="Závodní dráha studentů">
+            <div class="track-scenery" aria-hidden="true">
+              <span class="cloud cloud-one">☁</span>
+              <span class="cloud cloud-two">☁</span>
+              <span class="tree tree-one">🌳</span>
+              <span class="tree tree-two">🌲</span>
+            </div>
+            <div class="track-labels" aria-hidden="true">
+              <span>START</span>
+              <span>CÍL</span>
+            </div>
+            <div class="track-lanes" id="track-lanes"></div>
+            <div class="empty-track" id="empty-track" hidden>
+              <span aria-hidden="true">🐴</span>
+              <strong>Všichni koně už doběhli</strong>
+              <span>Resetujte losování a připravte další závod.</span>
+            </div>
+          </div>
+
+          <div class="race-controls">
+            <div class="duration-control">
+              <label for="duration-slider">
+                <span class="control-label">Délka závodu</span>
+                <span class="duration-value"><strong id="duration-value">10</strong> <span>s</span></span>
+              </label>
+              <input id="duration-slider" type="range" min="3" max="15" value="10" step="1">
+              <div class="range-labels"><span>3 s</span><span>15 s</span></div>
+            </div>
+            <div class="race-actions">
+              <label class="checkbox-control" for="eliminate-winner">
+                <input id="eliminate-winner" type="checkbox">
+                <span class="custom-checkbox" aria-hidden="true"></span>
+                <span>Vyřadit vylosovaného studenta z dalšího závodu</span>
+              </label>
+              <button class="start-button" id="start-race" type="button">
+                <span aria-hidden="true">🏁</span>
+                <span>Odstartovat závod</span>
+                <span class="button-arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <div class="lower-grid">
+          <section class="panel students-panel" aria-labelledby="students-heading">
+            <div class="panel-heading">
+              <div class="panel-title">
+                <span class="section-icon small" aria-hidden="true">👥</span>
+                <div>
+                  <h2 id="students-heading">Startovní listina</h2>
+                  <p><span id="total-count">0</span> studentů celkem</p>
+                </div>
+              </div>
+              <button class="text-button" id="reset-draw" type="button">
+                <span aria-hidden="true">↻</span> Resetovat losování
+              </button>
+            </div>
+            <ul class="student-list" id="student-list" aria-live="polite"></ul>
+            <form class="add-student-form" id="add-student-form">
+              <label class="visually-hidden" for="student-name">Jméno studenta</label>
+              <input id="student-name" name="student-name" type="text" maxlength="60" placeholder="Jméno nového studenta…" autocomplete="off" required>
+              <button type="submit" aria-label="Přidat studenta"><span aria-hidden="true">＋</span> Přidat</button>
+            </form>
+            <details class="bulk-import">
+              <summary><span aria-hidden="true">▤</span> Vložit celý seznam najednou</summary>
+              <form id="bulk-import-form">
+                <label for="bulk-students">Každé jméno napište na nový řádek. Aktuální seznam bude nahrazen.</label>
+                <textarea id="bulk-students" rows="5" placeholder="Anna Nováková&#10;Jan Dvořák&#10;Eliška Svobodová"></textarea>
+                <button class="secondary-button" type="submit">Nahradit seznam</button>
+              </form>
+            </details>
+          </section>
+
+          <section class="panel history-panel" aria-labelledby="history-heading">
+            <div class="panel-heading">
+              <div class="panel-title">
+                <span class="section-icon small" aria-hidden="true">📋</span>
+                <div>
+                  <h2 id="history-heading">Historie losování</h2>
+                  <p>Pořadí dnešních závodníků</p>
+                </div>
+              </div>
+              <span class="history-count" id="history-count">0</span>
+            </div>
+            <ol class="history-list" id="history-list" aria-live="polite"></ol>
+            <div class="empty-history" id="empty-history">
+              <span aria-hidden="true">⌛</span>
+              <strong>Zatím nikdo nebyl vylosován</strong>
+              <span>Výsledky závodů se objeví právě tady.</span>
+            </div>
+          </section>
+        </div>
+        <p class="storage-notice" id="storage-notice" role="status" aria-live="polite"></p>
+      </main>
+
+      <footer class="footer">
+        <span>Vyrobeno pro třídní šampiony <span aria-hidden="true">♥</span></span>
+        <span>Všechna data zůstávají ve vašem prohlížeči</span>
+      </footer>
+    </div>
+
+    <dialog class="winner-dialog" id="winner-dialog" aria-labelledby="winner-title">
+      <button class="dialog-close" id="close-winner" type="button" aria-label="Zavřít výsledek" aria-controls="winner-dialog">×</button>
+      <div class="winner-confetti" aria-hidden="true">✦　✧　✦</div>
+      <span class="winner-trophy" aria-hidden="true">🏇</span>
+      <p class="eyebrow">POSLEDNÍ V CÍLI</p>
+      <h2 id="winner-title">Dnes k tabuli míří…</h2>
+      <p class="winner-caption">Vylosovaný student</p>
+      <p class="winner-name" id="winner-name"></p>
+      <button class="start-button dialog-button" id="winner-next" type="button">Rozumím, jdeme dál <span aria-hidden="true">→</span></button>
+    </dialog>
+  </body>
+</html>
