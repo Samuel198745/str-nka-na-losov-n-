@@ -87,7 +87,9 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus
 .finish-line { position: absolute; z-index: 2; top: 0; right: 6.5%; bottom: 0; width: 12px; background: repeating-conic-gradient(#fff 0% 25%, #465147 0% 50%) 0 0 / 8px 8px; box-shadow: 0 0 0 1px rgb(37 69 44 / 12%); }
 .runner { position: absolute; z-index: 2; top: 50%; left: 0; display: flex; width: max-content; max-width: 46%; align-items: center; gap: 6px; transform: translateY(-50%); transition: left 50ms linear; will-change: left; }
 .runner-horse { position: relative; display: grid; width: 29px; height: 29px; flex: 0 0 29px; place-items: center; border: 2px solid rgb(255 255 255 / 90%); border-radius: 10px; background: var(--runner-color); box-shadow: 0 2px 6px rgb(22 46 27 / 22%); font-size: 19px; line-height: 1; }
-.runner-name { order: -1; overflow: hidden; padding: 4px 8px; border: 1px solid rgb(255 255 255 / 76%); border-radius: 7px; background: rgb(255 255 255 / 93%); color: #33423a; font-size: 10px; font-weight: 800; text-overflow: ellipsis; white-space: nowrap; box-shadow: 0 2px 5px rgb(27 49 30 / 9%); }
+.runner-name { order: -1; overflow: hidden; padding: 4px 8px; border: 1px solid rgb(255 255 255 / 76%); border-radius: 7px; background: rgb(255 255 255 / 93%); color: #33423a; font-size: 10px; font-weight: 800; text-overflow: ellipsis; white-space: nowrap; box-shadow: 0 2px 5px rgb(27 49 30 / 9%); transition: background-color .18s ease, color .18s ease, border-color .18s ease; }
+.runner-name.is-finished { border-color: #347b4b; background: #438d5d; color: #fff; }
+.runner-name.is-selected { border-color: #a52e38; background: #c84450; color: #fff; box-shadow: 0 2px 8px rgb(135 29 40 / 30%); }
 .empty-track { position: absolute; z-index: 4; inset: 0; display: grid; align-content: center; justify-items: center; gap: 5px; background: rgb(231 241 221 / 90%); color: #557252; text-align: center; }
 .empty-track[hidden] { display: none; }
 .empty-track > span:first-child { font-size: 28px; }

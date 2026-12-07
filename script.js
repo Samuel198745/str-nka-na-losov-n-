@@ -287,6 +287,16 @@ function setRunnerProgress(id, progress) {
   runner.style.left = `${left}px`;
 }
 
+function setRunnerStatus(id, status) {
+  const runner = [...elements.trackLanes.querySelectorAll(".runner")]
+    .find((element) => element.dataset.studentId === id);
+  const label = runner?.querySelector(".runner-name");
+  if (!label) return;
+
+  label.classList.toggle("is-finished", status !== "racing");
+  label.classList.toggle("is-selected", status === "selected");
+}
+
 function getAudioContext() {
   if (!audioContext) {
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
@@ -350,6 +360,7 @@ function startRace() {
       progress.set(student.id, Math.min(nextProgress, 100));
       setRunnerProgress(student.id, nextProgress);
       if (nextProgress >= 100) {
+        setRunnerStatus(student.id, "finished");
         finishedThisTick.push({
           student,
           crossingTime: (100 - previousProgress) / (nextProgress - previousProgress)
@@ -372,6 +383,7 @@ function finishRace(lastFinisher) {
   raceRunning = false;
 
   setRunnerProgress(lastFinisher.id, 100);
+  setRunnerStatus(lastFinisher.id, "selected");
   const currentStudent = state.students.find((student) => student.id === lastFinisher.id);
   if (currentStudent && state.eliminateWinner) currentStudent.eliminated = true;
   state.history.push({
